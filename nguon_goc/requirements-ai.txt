@@ -1,0 +1,6 @@
+# AI cho chế độ xóa logo "generative erase" (LaMa).
+# Cài:  pip install -r requirements-ai.txt
+# Lần xóa đầu tiên sẽ tự tải model big-lama.pt (~196MB) về
+# %USERPROFILE%\.cache\torch\hub\checkpoints\
+simple-lama-inpainting>=0.1.2
+torch>=2.0

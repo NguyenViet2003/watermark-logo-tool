@@ -1,0 +1,53 @@
+HƯỚNG DẪN NHANH — WATERMARK TOOL
+==================================
+
+1. CHẠY CHƯƠNG TRÌNH
+   - Chỉ cần nhấp đúp vào WatermarkTool.exe (một file duy nhất).
+   - Không cần cài Python để dùng các chức năng cơ bản.
+   - Thư mục nguon_goc là mã nguồn, KHÔNG cần cho việc chạy.
+
+2. XÓA LOGO TRÊN ẢNH
+   - Chọn thư mục ảnh và thư mục lưu kết quả.
+   - Tick ☑ những ảnh cần xử lý (hoặc bấm “Chọn tất cả”).
+   - Kéo chuột trên ảnh để khoanh vùng logo (có thể khoanh nhiều vùng).
+   - Bấm “Xem thử” nếu muốn kiểm tra, rồi bấm nút xóa logo.
+   - Mỗi ảnh lưu thành <tên ảnh>_daxoa.<đuôi>.
+
+3. XÓA LOGO TRÊN VIDEO (một hoặc nhiều video)
+   - Bấm “Xóa logo video…” ở góc phải tiêu đề.
+   - Bấm “Thêm video…” (giữ Ctrl/Shift để chọn nhiều file) hoặc “Thêm thư mục…”
+     để lấy toàn bộ video trong thư mục.
+   - Video mới thêm được tick ☑ sẵn. Bỏ tick video không muốn xử lý.
+     Có nút: Chọn tất cả / Bỏ chọn / Đảo chọn / Bỏ khỏi danh sách.
+   - Bấm vào một video trong danh sách, tua tới khung có logo, rồi kéo chuột
+     khoanh vùng logo. Vùng này được áp dụng cho TẤT CẢ video được tick
+     (toạ độ theo % nên dùng được cho video kích thước khác nhau).
+   - Chọn “Phương pháp”, “Độ mờ mép”, “Chất lượng”, có/không giữ âm thanh.
+   - Bấm “Xem thử khung này” để xem trước, ưng ý thì bấm “Bắt đầu xóa”.
+   - Chọn thư mục lưu; mỗi video ra một file <tên video>_daxoa.mp4.
+   - Thanh tiến trình hiển thị theo từng video và từng khung; nút “Hủy”
+     dừng cả loạt (file đang làm dở sẽ bị xóa).
+
+4. CHẤT LƯỢNG VÀ TỐC ĐỘ
+   - “AI LaMa” cho kết quả sạch nhất, gần như không thấy vết mờ.
+     Cần máy đã cài Python 3.10 với torch và simple_lama_inpainting;
+     nếu chưa có, tool tự chuyển sang chế độ Nhanh.
+   - “Nhanh” dùng inpainting cổ điển: nhanh nhưng vùng xóa có thể bị nhẵn/mờ.
+   - Video cần ffmpeg trong PATH để giữ âm thanh gốc; thiếu ffmpeg thì
+     video ra không có tiếng.
+   - Video ra là H.264 + AAC (CRF 16–18 tuỳ mức “Chất lượng”).
+
+5. DÒNG LỆNH (tuỳ chọn)
+   - Xóa logo ảnh:
+       WatermarkTool.exe remove -i "anh.jpg" --box "70,80,95,95" -o "ketqua"
+   - Xóa logo video:
+       WatermarkTool.exe video -i "clip.mp4" --box "77,87,98.5,99.5" --method lama -o "clip_daxoa.mp4"
+   - Xem trợ giúp:
+       WatermarkTool.exe --help
+       WatermarkTool.exe video --help
+   (dùng dấu nháy kép cho đường dẫn có dấu cách)
+
+6. MẸO
+   - Khoanh vùng hơi rộng hơn logo một chút để lấy hết viền mờ/quầng sáng.
+   - Logo phải cố định trong suốt video (watermark tĩnh).
+   - Có thể khoanh nhiều vùng nếu video có nhiều logo.
